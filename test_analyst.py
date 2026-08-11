@@ -1,10 +1,21 @@
 from backend.app.llm.analyst import analyst
 
 
-response = analyst.analyze(
-    user_query="Which region generated the highest total profit?",
-    dataset_id="8ee2591b-418d-486a-bae7-b50c0809003a",
+DATASET_ID = "f9d80989-5819-4795-88f6-5c97fb37ea6c"
+
+state = analyst.analyze_with_state(
+    user_query="Show me monthly revenue.",
+    dataset_id=DATASET_ID,
 )
 
-print("\n--- ANALYST RESPONSE ---")
-print(response)
+print("\n--- RESPONSE ---")
+print(state.final_response)
+
+print("\n--- TOOL HISTORY ---")
+print(state.tool_history)
+
+print("\n--- ANALYTICS RESULTS ---")
+print(len(state.analytics_results))
+
+print("\n--- CHARTS ---")
+print(len(state.charts))

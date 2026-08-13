@@ -1,35 +1,40 @@
 from ..state import AgentState
 
-MAX_ITERATIONS = 5
 
-
-def route_after_analyst(
+def route_after_planner(
     state: AgentState,
 ) -> str:
 
-    if state.iteration >= MAX_ITERATIONS:
-        return "end"
+    if state.plan is None:
+        return "analyst"
 
-    if not state.messages:
-        return "end"
+    if not state.plan.operations:
 
-    last_message = state.messages[-1]
+        if state.plan.visualization:
+            return "visualization"
 
-    if last_message.get("tool_calls"):
-        return "tools"
+        return "analyst"
 
-    return "end"
+    return "execute"
 
-def route_after_analyst(
+
+def route_after_tool(
     state: AgentState,
 ) -> str:
 
-    if not state.messages:
-        return "end"
+    if state.error is not None:
+        return "analyst"
 
-    last_message = state.messages[-1]
+    if state.plan is None:
+        return "analyst"
 
-    if last_message.get("tool_calls"):
-        return "tools"
+    if (
+        state.current_operation
+        < len(state.plan.operations)
+    ):
+        return "execute"
 
-    return "end"
+    if state.plan.visualization:
+        return "visualization"
+
+    return "analyst"

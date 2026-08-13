@@ -1,7 +1,7 @@
 import json
 from typing import Any
 
-from ..analyst import TOOL_FUNCTIONS
+from ..tool_registry import TOOL_FUNCTIONS
 from ..state import AgentState
 from ...tools.visualization_tools import visualization_tools
 from plotly.utils import PlotlyJSONEncoder

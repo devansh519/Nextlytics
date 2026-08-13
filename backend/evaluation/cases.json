@@ -1,0 +1,539 @@
+{
+  "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+  "description": "Golden evaluation cases for Nexlytics Phase 1 (deterministic planning). Reference values are NOT stored here; they are recomputed from expected_parameters at evaluation time.",
+  "cases": [
+    {
+      "case_id": "describe_001",
+      "category": "describe_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the average profit?",
+      "expected_operations": ["describe_data"],
+      "expected_parameters": {
+        "describe_data": {
+          "columns": ["profit"]
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.001
+    },
+    {
+      "case_id": "describe_002",
+      "category": "describe_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the average revenue per order?",
+      "expected_operations": ["describe_data"],
+      "expected_parameters": {
+        "describe_data": {
+          "columns": ["revenue"]
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.001
+    },
+    {
+      "case_id": "describe_003",
+      "category": "describe_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What are the average and median values for profit and revenue?",
+      "expected_operations": ["describe_data"],
+      "expected_parameters": {
+        "describe_data": {
+          "columns": ["profit", "revenue"]
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.001
+    },
+    {
+      "case_id": "describe_004",
+      "category": "describe_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the maximum discount applied in the dataset?",
+      "expected_operations": ["describe_data"],
+      "expected_parameters": {
+        "describe_data": {
+          "columns": ["discount"]
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.001
+    },
+    {
+      "case_id": "describe_005",
+      "category": "describe_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the minimum unit price across all orders?",
+      "expected_operations": ["describe_data"],
+      "expected_parameters": {
+        "describe_data": {
+          "columns": ["unit_price"]
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.001
+    },
+    {
+      "case_id": "aggregate_001",
+      "category": "aggregate_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the total profit for each region?",
+      "expected_operations": ["aggregate_data"],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "region",
+          "metric": "profit",
+          "aggregation": "sum"
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "aggregate_002",
+      "category": "aggregate_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the total revenue by category?",
+      "expected_operations": ["aggregate_data"],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "category",
+          "metric": "revenue",
+          "aggregation": "sum"
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "aggregate_003",
+      "category": "aggregate_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the average profit by customer segment?",
+      "expected_operations": ["aggregate_data"],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "customer_segment",
+          "metric": "profit",
+          "aggregation": "mean"
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "aggregate_004",
+      "category": "aggregate_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the total quantity sold by category?",
+      "expected_operations": ["aggregate_data"],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "category",
+          "metric": "quantity",
+          "aggregation": "sum"
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "aggregate_005",
+      "category": "aggregate_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show me total profit by region.",
+      "expected_operations": ["aggregate_data"],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "region",
+          "metric": "profit",
+          "aggregation": "sum"
+        }
+      },
+      "expected_visualization": true,
+      "expected_chart_type": "bar",
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "filter_001",
+      "category": "filter_dataset",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show orders where profit is greater than 5000.",
+      "expected_operations": ["filter_dataset"],
+      "expected_parameters": {
+        "filter_dataset": {
+          "column": "profit",
+          "operator": ">",
+          "value": 5000
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "filter_002",
+      "category": "filter_dataset",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show orders where region is East.",
+      "expected_operations": ["filter_dataset"],
+      "expected_parameters": {
+        "filter_dataset": {
+          "column": "region",
+          "operator": "==",
+          "value": "East"
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "filter_003",
+      "category": "filter_dataset",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show orders where revenue is less than 1000.",
+      "expected_operations": ["filter_dataset"],
+      "expected_parameters": {
+        "filter_dataset": {
+          "column": "revenue",
+          "operator": "<",
+          "value": 1000
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "filter_004",
+      "category": "filter_dataset",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show orders in the Electronics category.",
+      "expected_operations": ["filter_dataset"],
+      "expected_parameters": {
+        "filter_dataset": {
+          "column": "category",
+          "operator": "==",
+          "value": "Electronics"
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "filter_005",
+      "category": "filter_dataset",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show orders where discount is greater than or equal to 0.10.",
+      "expected_operations": ["filter_dataset"],
+      "expected_parameters": {
+        "filter_dataset": {
+          "column": "discount",
+          "operator": ">=",
+          "value": 0.1
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "rank_001",
+      "category": "rank_dataset",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show the top 5 orders by profit.",
+      "expected_operations": ["rank_dataset"],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "profit",
+          "ascending": false,
+          "limit": 5
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.001
+    },
+    {
+      "case_id": "rank_002",
+      "category": "rank_dataset",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show the top 10 orders by revenue.",
+      "expected_operations": ["rank_dataset"],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "revenue",
+          "ascending": false,
+          "limit": 10
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.001
+    },
+    {
+      "case_id": "rank_003",
+      "category": "rank_dataset",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What are the 3 lowest revenue orders?",
+      "expected_operations": ["rank_dataset"],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "revenue",
+          "ascending": true,
+          "limit": 3
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.001
+    },
+    {
+      "case_id": "rank_004",
+      "category": "rank_dataset",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show the top order by profit.",
+      "expected_operations": ["rank_dataset"],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "profit",
+          "ascending": false,
+          "limit": 1
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.001
+    },
+    {
+      "case_id": "rank_005",
+      "category": "rank_dataset",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show the top 5 orders by quantity.",
+      "expected_operations": ["rank_dataset"],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "quantity",
+          "ascending": false,
+          "limit": 5
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.001
+    },
+    {
+      "case_id": "trend_001",
+      "category": "trend_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show me monthly revenue.",
+      "expected_operations": ["trend_data"],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "revenue",
+          "aggregation": "sum",
+          "frequency": "month"
+        }
+      },
+      "expected_visualization": true,
+      "expected_chart_type": "line",
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "trend_002",
+      "category": "trend_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show me monthly profit.",
+      "expected_operations": ["trend_data"],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "profit",
+          "aggregation": "sum",
+          "frequency": "month"
+        }
+      },
+      "expected_visualization": true,
+      "expected_chart_type": "line",
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "trend_003",
+      "category": "trend_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the total revenue per week?",
+      "expected_operations": ["trend_data"],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "revenue",
+          "aggregation": "sum",
+          "frequency": "week"
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "trend_004",
+      "category": "trend_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show me daily revenue.",
+      "expected_operations": ["trend_data"],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "revenue",
+          "aggregation": "sum",
+          "frequency": "day"
+        }
+      },
+      "expected_visualization": true,
+      "expected_chart_type": "line",
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "trend_005",
+      "category": "trend_data",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the average profit per month?",
+      "expected_operations": ["trend_data"],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "profit",
+          "aggregation": "mean",
+          "frequency": "month"
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "multi_001",
+      "category": "multi_operation",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Which region has the highest profit and how does its revenue trend over time?",
+      "expected_operations": ["rank_dataset", "trend_data"],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "profit",
+          "ascending": false,
+          "limit": 1
+        },
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "revenue",
+          "aggregation": "sum",
+          "frequency": "month"
+        }
+      },
+      "expected_visualization": true,
+      "expected_chart_type": "line",
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "multi_002",
+      "category": "multi_operation",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the total profit by region and which region has the lowest profit?",
+      "expected_operations": ["aggregate_data", "rank_dataset"],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "region",
+          "metric": "profit",
+          "aggregation": "sum"
+        },
+        "rank_dataset": {
+          "column": "profit",
+          "ascending": true,
+          "limit": 1
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "multi_003",
+      "category": "multi_operation",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show me the top 5 orders by revenue and the total quantity sold by category.",
+      "expected_operations": ["rank_dataset", "aggregate_data"],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "revenue",
+          "ascending": false,
+          "limit": 5
+        },
+        "aggregate_data": {
+          "group_by": "category",
+          "metric": "quantity",
+          "aggregation": "sum"
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "multi_004",
+      "category": "multi_operation",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "What is the average profit per month and the total revenue by customer segment?",
+      "expected_operations": ["trend_data", "aggregate_data"],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "profit",
+          "aggregation": "mean",
+          "frequency": "month"
+        },
+        "aggregate_data": {
+          "group_by": "customer_segment",
+          "metric": "revenue",
+          "aggregation": "sum"
+        }
+      },
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "numeric_tolerance": 0.01
+    },
+    {
+      "case_id": "multi_005",
+      "category": "multi_operation",
+      "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+      "question": "Show me the monthly revenue trend and the top 5 orders by profit.",
+      "expected_operations": ["trend_data", "rank_dataset"],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "revenue",
+          "aggregation": "sum",
+          "frequency": "month"
+        },
+        "rank_dataset": {
+          "column": "profit",
+          "ascending": false,
+          "limit": 5
+        }
+      },
+      "expected_visualization": true,
+      "expected_chart_type": "line",
+      "numeric_tolerance": 0.01
+    }
+  ]
+}

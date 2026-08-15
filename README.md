@@ -37,6 +37,7 @@ Nexlytics determines the required operations, executes them against the dataset,
 
 ## High-Level Flow
 
+```
 ┌─────────────────┐
 │   User Query    │
 └────────┬────────┘
@@ -71,6 +72,7 @@ Nexlytics determines the required operations, executes them against the dataset,
        ┌─────────────┐
        │ Final Answer│
        └─────────────┘
+```
 
 ---
 
@@ -237,6 +239,21 @@ This enables analysis of:
 ## Evaluation
 
 Evaluation is treated as a first-class part of V1 rather than something added after development.
+
+### V1 Results
+
+**Evaluation Coverage:**
+- Live evaluation: 30 cases
+- RAGAS unit tests: 9/9 passing
+
+**V1 Performance Metrics:**
+- Answer Relevancy: 0.7598
+- Faithfulness: 0.9722
+- Average evaluated RAGAS score: 0.7776
+
+**Known V1 Limitation:**
+
+Full RAGAS evaluation is currently constrained by the evaluator provider's token-per-minute and token-per-day limits, along with occasional structured-output validation failures. The RAGAS integration and evaluation harness are functional, while evaluation robustness and complete 30-case coverage are planned for V2.
 
 ### Automated Tests
 

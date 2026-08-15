@@ -1,22 +1,17 @@
-# Environment
-.env
-.env.*
-!.env.example
-
 # Python
 __pycache__/
 *.py[cod]
 *.pyo
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 env/
 
-# Testing
-.pytest_cache/
-.coverage
-htmlcov/
+# Environment/secrets
+.env
+.env.*
+!.env.example
 
 # IDE
 .vscode/
@@ -26,9 +21,26 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Local data
-storage/datasets/*
-!storage/datasets/.gitkeep
+# Test/cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated evaluation reports
+backend/evaluation/reports/
 
 # Logs
 *.log
+
+# Local databases / data
+*.db
+*.sqlite
+*.sqlite3
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Build
+dist/
+build/
+*.egg-info/

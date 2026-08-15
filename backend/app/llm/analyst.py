@@ -47,6 +47,7 @@ def analyst_node(
 
     response = llm_provider.chat(
         messages=messages,
+        runtime_trace=state.runtime_trace,
     )
 
     content = (

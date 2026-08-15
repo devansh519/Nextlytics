@@ -9,13 +9,32 @@ from ..tool_registry import TOOL_FUNCTIONS
 def planner_node(
     state: AgentState,
 ) -> dict[str, Any]:
-    plan = planner.plan(
-        state.user_query
-    )
+
+    try:
+        plan = planner.plan(
+            state.user_query,
+            runtime_trace=state.runtime_trace,
+        )
+
+    except Exception as exc:
+
+        state.runtime_trace.record_error(
+            error_type=type(exc).__name__,
+            message=str(exc),
+        )
+
+        return {
+            "error": str(exc),
+            "iteration": state.iteration + 1,
+            "runtime_trace": state.runtime_trace,
+        }
+
+    state.runtime_trace.record_iteration()
 
     return {
         "plan": plan,
         "iteration": state.iteration + 1,
+        "runtime_trace": state.runtime_trace,
     }
 
 
@@ -24,14 +43,23 @@ def execute_planned_operation(
 ) -> dict[str, Any]:
 
     if state.plan is None:
+
+        state.runtime_trace.record_error(
+            error_type="PlanningError",
+            message="No analysis plan available.",
+        )
+
         return {
-            "error": "No analysis plan available."
+            "error": "No analysis plan available.",
+            "runtime_trace": state.runtime_trace,
         }
 
     operations = state.plan.operations
 
     if state.current_operation >= len(operations):
-        return {}
+        return {
+            "runtime_trace": state.runtime_trace,
+        }
 
     operation = operations[
         state.current_operation
@@ -42,15 +70,29 @@ def execute_planned_operation(
     )
 
     if function is None:
+
+        error_message = (
+            f"Unknown analytics operation: "
+            f"{operation.name}"
+        )
+
+        state.runtime_trace.record_tool_call(
+            operation.name,
+            success=False,
+        )
+
+        state.runtime_trace.record_error(
+            error_type="ToolError",
+            message=error_message,
+        )
+
         return {
             "tool_history": [
                 *state.tool_history,
                 f"{operation.name}:error",
             ],
-            "error": (
-                f"Unknown analytics operation: "
-                f"{operation.name}"
-            ),
+            "error": error_message,
+            "runtime_trace": state.runtime_trace,
         }
 
     dataset_id = state.dataset_id
@@ -101,15 +143,28 @@ def execute_planned_operation(
 
     else:
 
+        error_message = (
+            f"Unsupported operation: "
+            f"{operation.name}"
+        )
+
+        state.runtime_trace.record_tool_call(
+            operation.name,
+            success=False,
+        )
+
+        state.runtime_trace.record_error(
+            error_type="ToolError",
+            message=error_message,
+        )
+
         return {
             "tool_history": [
                 *state.tool_history,
                 f"{operation.name}:error",
             ],
-            "error": (
-                f"Unsupported operation: "
-                f"{operation.name}"
-            ),
+            "error": error_message,
+            "runtime_trace": state.runtime_trace,
         }
 
     try:
@@ -120,6 +175,16 @@ def execute_planned_operation(
 
     except Exception as exc:
 
+        state.runtime_trace.record_tool_call(
+            operation.name,
+            success=False,
+        )
+
+        state.runtime_trace.record_error(
+            error_type=type(exc).__name__,
+            message=str(exc),
+        )
+
         return {
             "tool_history": [
                 *state.tool_history,
@@ -127,7 +192,15 @@ def execute_planned_operation(
             ],
             "error": str(exc),
             "iteration": state.iteration + 1,
+            "runtime_trace": state.runtime_trace,
         }
+
+    state.runtime_trace.record_tool_call(
+        operation.name,
+        success=True,
+    )
+
+    state.runtime_trace.record_iteration()
 
     return {
         "analytics_results": [
@@ -143,6 +216,7 @@ def execute_planned_operation(
         ),
         "iteration": state.iteration + 1,
         "error": None,
+        "runtime_trace": state.runtime_trace,
     }
 
 
@@ -151,19 +225,43 @@ def create_visualization(
 ) -> dict[str, Any]:
 
     if state.plan is None:
+
+        state.runtime_trace.record_error(
+            error_type="VisualizationError",
+            message="No analysis plan available.",
+        )
+
         return {
-            "error": "No analysis plan available."
+            "error": "No analysis plan available.",
+            "runtime_trace": state.runtime_trace,
         }
 
     if not state.plan.visualization:
-        return {}
+        return {
+            "runtime_trace": state.runtime_trace,
+        }
 
     if not state.analytics_results:
+
+        state.runtime_trace.record_tool_call(
+            "create_chart",
+            success=False,
+        )
+
+        state.runtime_trace.record_error(
+            error_type="VisualizationError",
+            message=(
+                "Cannot create visualization without "
+                "an analytics result."
+            ),
+        )
+
         return {
             "error": (
                 "Cannot create visualization without "
                 "an analytics result."
-            )
+            ),
+            "runtime_trace": state.runtime_trace,
         }
 
     from ...tools.visualization_tools import (
@@ -182,6 +280,20 @@ def create_visualization(
     columns = analytics_result.columns
 
     if len(columns) < 2:
+
+        state.runtime_trace.record_tool_call(
+            "create_chart",
+            success=False,
+        )
+
+        state.runtime_trace.record_error(
+            error_type="VisualizationError",
+            message=(
+                "Analytics result does not contain "
+                "enough columns for visualization."
+            ),
+        )
+
         return {
             "tool_history": [
                 *state.tool_history,
@@ -191,12 +303,14 @@ def create_visualization(
                 "Analytics result does not contain "
                 "enough columns for visualization."
             ),
+            "runtime_trace": state.runtime_trace,
         }
 
     x = columns[0]
     y = columns[-1]
 
     try:
+
         chart = visualization_tools.create_chart(
             analytics_result=analytics_result,
             chart_type=chart_type,
@@ -205,6 +319,17 @@ def create_visualization(
         )
 
     except Exception as exc:
+
+        state.runtime_trace.record_tool_call(
+            "create_chart",
+            success=False,
+        )
+
+        state.runtime_trace.record_error(
+            error_type=type(exc).__name__,
+            message=str(exc),
+        )
+
         return {
             "tool_history": [
                 *state.tool_history,
@@ -212,7 +337,15 @@ def create_visualization(
             ],
             "error": str(exc),
             "iteration": state.iteration + 1,
+            "runtime_trace": state.runtime_trace,
         }
+
+    state.runtime_trace.record_tool_call(
+        "create_chart",
+        success=True,
+    )
+
+    state.runtime_trace.record_iteration()
 
     return {
         "charts": [
@@ -225,12 +358,23 @@ def create_visualization(
         ],
         "iteration": state.iteration + 1,
         "error": None,
+        "runtime_trace": state.runtime_trace,
     }
 
 
 def analyst_node(
     state: AgentState,
 ) -> dict[str, Any]:
-    return final_analyst_node(
+
+    state.runtime_trace.record_iteration()
+
+    result = final_analyst_node(
         state
     )
+
+    state.runtime_trace.finish()
+
+    return {
+        **result,
+        "runtime_trace": state.runtime_trace,
+    }

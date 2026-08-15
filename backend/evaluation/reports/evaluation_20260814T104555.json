@@ -1,0 +1,2503 @@
+{
+  "timestamp": "2026-08-14T10:45:55",
+  "dataset_id": "6c863711-8091-4af4-9c9e-f108b0650989",
+  "total_cases": 30,
+  "aggregate_metrics": {
+    "total_cases": 30,
+    "passed_cases": 3,
+    "failed_cases": 27,
+    "task_success_rate": 0.1,
+    "operation_accuracy": 0.1,
+    "parameter_accuracy": 0.1,
+    "visualization_accuracy": 0.0,
+    "visualization_accuracy_note": "Mean over cases where a visualization was expected and could be evaluated.",
+    "visualization_evaluable_cases": 6,
+    "execution_success_rate": 0.1,
+    "numeric_evaluable_cases": 3,
+    "numeric_correct_cases": 0,
+    "error_count": 27
+  },
+  "category_metrics": {
+    "aggregate_data": {
+      "total": 5,
+      "passed": 0,
+      "failed": 5,
+      "task_success_rate": 0.0,
+      "operation_accuracy": 0.0,
+      "execution_success_rate": 0.0
+    },
+    "describe_data": {
+      "total": 5,
+      "passed": 3,
+      "failed": 2,
+      "task_success_rate": 0.6,
+      "operation_accuracy": 0.6,
+      "execution_success_rate": 0.6
+    },
+    "filter_dataset": {
+      "total": 5,
+      "passed": 0,
+      "failed": 5,
+      "task_success_rate": 0.0,
+      "operation_accuracy": 0.0,
+      "execution_success_rate": 0.0
+    },
+    "multi_operation": {
+      "total": 5,
+      "passed": 0,
+      "failed": 5,
+      "task_success_rate": 0.0,
+      "operation_accuracy": 0.0,
+      "execution_success_rate": 0.0
+    },
+    "rank_dataset": {
+      "total": 5,
+      "passed": 0,
+      "failed": 5,
+      "task_success_rate": 0.0,
+      "operation_accuracy": 0.0,
+      "execution_success_rate": 0.0
+    },
+    "trend_data": {
+      "total": 5,
+      "passed": 0,
+      "failed": 5,
+      "task_success_rate": 0.0,
+      "operation_accuracy": 0.0,
+      "execution_success_rate": 0.0
+    }
+  },
+  "failures_by_category": {
+    "describe_data": {
+      "failed": 2,
+      "case_ids": [
+        "describe_004",
+        "describe_005"
+      ]
+    },
+    "aggregate_data": {
+      "failed": 5,
+      "case_ids": [
+        "aggregate_001",
+        "aggregate_002",
+        "aggregate_003",
+        "aggregate_004",
+        "aggregate_005"
+      ]
+    },
+    "filter_dataset": {
+      "failed": 5,
+      "case_ids": [
+        "filter_001",
+        "filter_002",
+        "filter_003",
+        "filter_004",
+        "filter_005"
+      ]
+    },
+    "rank_dataset": {
+      "failed": 5,
+      "case_ids": [
+        "rank_001",
+        "rank_002",
+        "rank_003",
+        "rank_004",
+        "rank_005"
+      ]
+    },
+    "trend_data": {
+      "failed": 5,
+      "case_ids": [
+        "trend_001",
+        "trend_002",
+        "trend_003",
+        "trend_004",
+        "trend_005"
+      ]
+    },
+    "multi_operation": {
+      "failed": 5,
+      "case_ids": [
+        "multi_001",
+        "multi_002",
+        "multi_003",
+        "multi_004",
+        "multi_005"
+      ]
+    }
+  },
+  "known_issues": [
+    {
+      "issue": "Filter operator contract mismatch",
+      "affected_cases": [],
+      "details": "The planner emits symbolic filter operators (>, >=, <, <=, ==, !=) while backend/app/analytics/filtering.py accepts textual operator names (eq, neq, gt, gte, lt, lte, contains). Filter cases therefore fail at execution time with 'Unsupported filter operator: <op>'. This is recorded as a real execution failure and is intentionally NOT fixed in Phase 2; the production contract will be fixed separately after the evaluation baseline is established."
+    }
+  ],
+  "case_results": [
+    {
+      "case_id": "describe_001",
+      "category": "describe_data",
+      "question": "What is the average profit?",
+      "passed": true,
+      "operation_accuracy": 1.0,
+      "parameter_accuracy": 1.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": true,
+      "task_success": true,
+      "numeric_correctness": "correct",
+      "numeric_detail": {
+        "status": "correct",
+        "comparisons": [
+          {
+            "operation": "describe_data",
+            "status": "correct",
+            "checked": 6,
+            "mismatches": []
+          }
+        ]
+      },
+      "expected_operations": [
+        "describe_data"
+      ],
+      "actual_operations": [
+        "describe_data"
+      ],
+      "operation_presence": {
+        "describe_data": "success"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "describe_data": {
+          "columns": [
+            "profit"
+          ]
+        }
+      },
+      "actual_parameters": {
+        "describe_data": {
+          "name": "describe_data",
+          "column": null,
+          "columns": [
+            "profit"
+          ],
+          "metric": null,
+          "group_by": null,
+          "operator": null,
+          "value": null,
+          "ascending": false,
+          "limit": null,
+          "date_column": null,
+          "aggregation": null,
+          "frequency": null
+        }
+      },
+      "parameter_correct": [
+        {
+          "operation": "describe_data",
+          "field": "columns",
+          "expected": [
+            "profit"
+          ],
+          "actual": [
+            "profit"
+          ]
+        }
+      ],
+      "parameter_incorrect": [],
+      "parameter_missing": [],
+      "unexpected_operations": [],
+      "final_response_present": true,
+      "final_response": "The average (mean) profit in the dataset is **$2,236.04** (rounded to two decimal places). This value was calculated from the 100 records available, with a range from $65.07 to $17,450.16 and a standard deviation of about $2,909.48.",
+      "tool_history": [
+        "describe_data"
+      ],
+      "state_error": null,
+      "errors": []
+    },
+    {
+      "case_id": "describe_002",
+      "category": "describe_data",
+      "question": "What is the average revenue per order?",
+      "passed": true,
+      "operation_accuracy": 1.0,
+      "parameter_accuracy": 1.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": true,
+      "task_success": true,
+      "numeric_correctness": "correct",
+      "numeric_detail": {
+        "status": "correct",
+        "comparisons": [
+          {
+            "operation": "describe_data",
+            "status": "correct",
+            "checked": 6,
+            "mismatches": []
+          }
+        ]
+      },
+      "expected_operations": [
+        "describe_data"
+      ],
+      "actual_operations": [
+        "describe_data"
+      ],
+      "operation_presence": {
+        "describe_data": "success"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "describe_data": {
+          "columns": [
+            "revenue"
+          ]
+        }
+      },
+      "actual_parameters": {
+        "describe_data": {
+          "name": "describe_data",
+          "column": null,
+          "columns": [
+            "revenue"
+          ],
+          "metric": null,
+          "group_by": null,
+          "operator": null,
+          "value": null,
+          "ascending": false,
+          "limit": null,
+          "date_column": null,
+          "aggregation": null,
+          "frequency": null
+        }
+      },
+      "parameter_correct": [
+        {
+          "operation": "describe_data",
+          "field": "columns",
+          "expected": [
+            "revenue"
+          ],
+          "actual": [
+            "revenue"
+          ]
+        }
+      ],
+      "parameter_incorrect": [],
+      "parameter_missing": [],
+      "unexpected_operations": [],
+      "final_response_present": true,
+      "final_response": "The average revenue per order is **$6,955.18**.  \nThis value comes directly from the descriptive statistics computed for the *revenue* column, where the mean across all 100 orders is 6955.1775.",
+      "tool_history": [
+        "describe_data"
+      ],
+      "state_error": null,
+      "errors": []
+    },
+    {
+      "case_id": "describe_003",
+      "category": "describe_data",
+      "question": "What are the average and median values for profit and revenue?",
+      "passed": true,
+      "operation_accuracy": 1.0,
+      "parameter_accuracy": 1.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": true,
+      "task_success": true,
+      "numeric_correctness": "correct",
+      "numeric_detail": {
+        "status": "correct",
+        "comparisons": [
+          {
+            "operation": "describe_data",
+            "status": "correct",
+            "checked": 12,
+            "mismatches": []
+          }
+        ]
+      },
+      "expected_operations": [
+        "describe_data"
+      ],
+      "actual_operations": [
+        "describe_data"
+      ],
+      "operation_presence": {
+        "describe_data": "success"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "describe_data": {
+          "columns": [
+            "profit",
+            "revenue"
+          ]
+        }
+      },
+      "actual_parameters": {
+        "describe_data": {
+          "name": "describe_data",
+          "column": null,
+          "columns": [
+            "profit",
+            "revenue"
+          ],
+          "metric": null,
+          "group_by": null,
+          "operator": null,
+          "value": null,
+          "ascending": false,
+          "limit": null,
+          "date_column": null,
+          "aggregation": null,
+          "frequency": null
+        }
+      },
+      "parameter_correct": [
+        {
+          "operation": "describe_data",
+          "field": "columns",
+          "expected": [
+            "profit",
+            "revenue"
+          ],
+          "actual": [
+            "profit",
+            "revenue"
+          ]
+        }
+      ],
+      "parameter_incorrect": [],
+      "parameter_missing": [],
+      "unexpected_operations": [],
+      "final_response_present": true,
+      "final_response": "**Dataset\u202fID\u202f6c863711-8091-4af4-9c9e-f108b0650989**\n\n| Metric | Profit | Revenue |\n|--------|--------|---------|\n| **Average (mean)** | **$2,236.04** | **$6,955.18** |\n| **Median** | **$1,377.12** | **$4,497.00** |\n\n**Key takeaways**\n\n- Profit averages around $2.2k, but its median ($1.4k) is noticeably lower, indicating a skewed distribution with some high\u2011profit outliers.\n- Revenue averages near $7k, with a median of $4.5k, suggesting a similar but slightly less pronounced skew.\n- Both metrics show a wide range: profit ranges from $65 to $17,450 and revenue from $269 to $42,741.  \n\nThese statistics give a quick snapshot of the typical earnings and sales performance across the 100 observations in the dataset.",
+      "tool_history": [
+        "describe_data"
+      ],
+      "state_error": null,
+      "errors": []
+    },
+    {
+      "case_id": "describe_004",
+      "category": "describe_data",
+      "question": "What is the maximum discount applied in the dataset?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "describe_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "describe_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "describe_data": {
+          "columns": [
+            "discount"
+          ]
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "describe_data",
+          "field": "columns",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199352, Requested 1643. Please try again in 7m9.84s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "describe_005",
+      "category": "describe_data",
+      "question": "What is the minimum unit price across all orders?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "describe_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "describe_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "describe_data": {
+          "columns": [
+            "unit_price"
+          ]
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "describe_data",
+          "field": "columns",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199344, Requested 1966. Please try again in 9m25.92s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "aggregate_001",
+      "category": "aggregate_data",
+      "question": "What is the total profit for each region?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "aggregate_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "aggregate_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "region",
+          "metric": "profit",
+          "aggregation": "sum"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "aggregate_data",
+          "field": "group_by",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199337, Requested 1684. Please try again in 7m21.072s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "aggregate_002",
+      "category": "aggregate_data",
+      "question": "What is the total revenue by category?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "aggregate_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "aggregate_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "category",
+          "metric": "revenue",
+          "aggregation": "sum"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "aggregate_data",
+          "field": "group_by",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199329, Requested 1683. Please try again in 7m17.184s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "aggregate_003",
+      "category": "aggregate_data",
+      "question": "What is the average profit by customer segment?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "aggregate_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "aggregate_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "customer_segment",
+          "metric": "profit",
+          "aggregation": "mean"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "aggregate_data",
+          "field": "group_by",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199321, Requested 1965. Please try again in 9m15.552s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "aggregate_004",
+      "category": "aggregate_data",
+      "question": "What is the total quantity sold by category?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "aggregate_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "aggregate_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "category",
+          "metric": "quantity",
+          "aggregation": "sum"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "aggregate_data",
+          "field": "group_by",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199314, Requested 1684. Please try again in 7m11.135999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "aggregate_005",
+      "category": "aggregate_data",
+      "question": "Show me total profit by region.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 0.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "aggregate_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "aggregate_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": true,
+      "expected_chart_type": "bar",
+      "visualization_checks": {
+        "requested": false,
+        "generated": false,
+        "succeeded": false
+      },
+      "visualization_notes": [
+        "chart type could not be determined from graph state; not guessed (not_evaluable)"
+      ],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "region",
+          "metric": "profit",
+          "aggregation": "sum"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "aggregate_data",
+          "field": "group_by",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199306, Requested 1640. Please try again in 6m48.671999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "filter_001",
+      "category": "filter_dataset",
+      "question": "Show orders where profit is greater than 5000.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "filter_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "filter_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "filter_dataset": {
+          "column": "profit",
+          "operator": ">",
+          "value": 5000
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "filter_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "filter_dataset",
+          "field": "operator",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "filter_dataset",
+          "field": "value",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199298, Requested 1644. Please try again in 6m46.943999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "filter_002",
+      "category": "filter_dataset",
+      "question": "Show orders where region is East.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "filter_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "filter_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "filter_dataset": {
+          "column": "region",
+          "operator": "==",
+          "value": "East"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "filter_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "filter_dataset",
+          "field": "operator",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "filter_dataset",
+          "field": "value",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199291, Requested 1640. Please try again in 6m42.192s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "filter_003",
+      "category": "filter_dataset",
+      "question": "Show orders where revenue is less than 1000.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "filter_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "filter_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "filter_dataset": {
+          "column": "revenue",
+          "operator": "<",
+          "value": 1000
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "filter_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "filter_dataset",
+          "field": "operator",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "filter_dataset",
+          "field": "value",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199283, Requested 1686. Please try again in 6m58.608s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "filter_004",
+      "category": "filter_dataset",
+      "question": "Show orders in the Electronics category.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "filter_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "filter_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "filter_dataset": {
+          "column": "category",
+          "operator": "==",
+          "value": "Electronics"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "filter_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "filter_dataset",
+          "field": "operator",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "filter_dataset",
+          "field": "value",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199275, Requested 1963. Please try again in 8m54.816s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "filter_005",
+      "category": "filter_dataset",
+      "question": "Show orders where discount is greater than or equal to 0.10.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "filter_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "filter_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "filter_dataset": {
+          "column": "discount",
+          "operator": ">=",
+          "value": 0.1
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "filter_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "filter_dataset",
+          "field": "operator",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "filter_dataset",
+          "field": "value",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199268, Requested 1690. Please try again in 6m53.856s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "rank_001",
+      "category": "rank_dataset",
+      "question": "Show the top 5 orders by profit.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "rank_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "rank_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "profit",
+          "ascending": false,
+          "limit": 5
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "rank_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "ascending",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "limit",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199260, Requested 1684. Please try again in 6m47.808s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "rank_002",
+      "category": "rank_dataset",
+      "question": "Show the top 10 orders by revenue.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "rank_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "rank_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "revenue",
+          "ascending": false,
+          "limit": 10
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "rank_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "ascending",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "limit",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199252, Requested 1642. Please try again in 6m26.208s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "rank_003",
+      "category": "rank_dataset",
+      "question": "What are the 3 lowest revenue orders?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "rank_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "rank_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "revenue",
+          "ascending": true,
+          "limit": 3
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "rank_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "ascending",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "limit",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199245, Requested 1684. Please try again in 6m41.328s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "rank_004",
+      "category": "rank_dataset",
+      "question": "Show the top order by profit.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "rank_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "rank_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "profit",
+          "ascending": false,
+          "limit": 1
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "rank_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "ascending",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "limit",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199237, Requested 1963. Please try again in 8m38.4s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "rank_005",
+      "category": "rank_dataset",
+      "question": "Show the top 5 orders by quantity.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "rank_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "rank_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "quantity",
+          "ascending": false,
+          "limit": 5
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "rank_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "ascending",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "limit",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199229, Requested 1965. Please try again in 8m35.808s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "trend_001",
+      "category": "trend_data",
+      "question": "Show me monthly revenue.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 0.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "trend_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "trend_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": true,
+      "expected_chart_type": "line",
+      "visualization_checks": {
+        "requested": false,
+        "generated": false,
+        "succeeded": false
+      },
+      "visualization_notes": [
+        "chart type could not be determined from graph state; not guessed (not_evaluable)"
+      ],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "revenue",
+          "aggregation": "sum",
+          "frequency": "month"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "trend_data",
+          "field": "date_column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "frequency",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199221, Requested 1680. Please try again in 6m29.232s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "trend_002",
+      "category": "trend_data",
+      "question": "Show me monthly profit.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 0.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "trend_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "trend_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": true,
+      "expected_chart_type": "line",
+      "visualization_checks": {
+        "requested": false,
+        "generated": false,
+        "succeeded": false
+      },
+      "visualization_notes": [
+        "chart type could not be determined from graph state; not guessed (not_evaluable)"
+      ],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "profit",
+          "aggregation": "sum",
+          "frequency": "month"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "trend_data",
+          "field": "date_column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "frequency",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199214, Requested 1638. Please try again in 6m8.063999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "trend_003",
+      "category": "trend_data",
+      "question": "What is the total revenue per week?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "trend_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "trend_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "revenue",
+          "aggregation": "sum",
+          "frequency": "week"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "trend_data",
+          "field": "date_column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "frequency",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199206, Requested 1641. Please try again in 6m5.904s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "trend_004",
+      "category": "trend_data",
+      "question": "Show me daily revenue.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 0.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "trend_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "trend_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": true,
+      "expected_chart_type": "line",
+      "visualization_checks": {
+        "requested": false,
+        "generated": false,
+        "succeeded": false
+      },
+      "visualization_notes": [
+        "chart type could not be determined from graph state; not guessed (not_evaluable)"
+      ],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "revenue",
+          "aggregation": "sum",
+          "frequency": "day"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "trend_data",
+          "field": "date_column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "frequency",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199199, Requested 1680. Please try again in 6m19.727999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "trend_005",
+      "category": "trend_data",
+      "question": "What is the average profit per month?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "trend_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "trend_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "profit",
+          "aggregation": "mean",
+          "frequency": "month"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "trend_data",
+          "field": "date_column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "frequency",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199191, Requested 1641. Please try again in 5m59.424s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "multi_001",
+      "category": "multi_operation",
+      "question": "Which region has the highest profit and how does its revenue trend over time?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 0.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "rank_dataset",
+        "trend_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "rank_dataset": "missing",
+        "trend_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": true,
+      "expected_chart_type": "line",
+      "visualization_checks": {
+        "requested": false,
+        "generated": false,
+        "succeeded": false
+      },
+      "visualization_notes": [
+        "chart type could not be determined from graph state; not guessed (not_evaluable)"
+      ],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "profit",
+          "ascending": false,
+          "limit": 1
+        },
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "revenue",
+          "aggregation": "sum",
+          "frequency": "month"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "rank_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "ascending",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "limit",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "date_column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "frequency",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199183, Requested 1648. Please try again in 5m58.991999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "multi_002",
+      "category": "multi_operation",
+      "question": "What is the total profit by region and which region has the lowest profit?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "aggregate_data",
+        "rank_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "aggregate_data": "missing",
+        "rank_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "aggregate_data": {
+          "group_by": "region",
+          "metric": "profit",
+          "aggregation": "sum"
+        },
+        "rank_dataset": {
+          "column": "profit",
+          "ascending": true,
+          "limit": 1
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "aggregate_data",
+          "field": "group_by",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "ascending",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "limit",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199176, Requested 1971. Please try again in 8m15.503999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "multi_003",
+      "category": "multi_operation",
+      "question": "Show me the top 5 orders by revenue and the total quantity sold by category.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "rank_dataset",
+        "aggregate_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "rank_dataset": "missing",
+        "aggregate_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "rank_dataset": {
+          "column": "revenue",
+          "ascending": false,
+          "limit": 5
+        },
+        "aggregate_data": {
+          "group_by": "category",
+          "metric": "quantity",
+          "aggregation": "sum"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "rank_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "ascending",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "limit",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "group_by",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199169, Requested 1692. Please try again in 6m11.952s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "multi_004",
+      "category": "multi_operation",
+      "question": "What is the average profit per month and the total revenue by customer segment?",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 1.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "trend_data",
+        "aggregate_data"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "trend_data": "missing",
+        "aggregate_data": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": false,
+      "expected_chart_type": null,
+      "visualization_checks": {
+        "requested": true,
+        "generated": true,
+        "succeeded": true
+      },
+      "visualization_notes": [],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "profit",
+          "aggregation": "mean",
+          "frequency": "month"
+        },
+        "aggregate_data": {
+          "group_by": "customer_segment",
+          "metric": "revenue",
+          "aggregation": "sum"
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "trend_data",
+          "field": "date_column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "frequency",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "group_by",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "aggregate_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199161, Requested 1648. Please try again in 5m49.488s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    },
+    {
+      "case_id": "multi_005",
+      "category": "multi_operation",
+      "question": "Show me the monthly revenue trend and the top 5 orders by profit.",
+      "passed": false,
+      "operation_accuracy": 0.0,
+      "parameter_accuracy": 0.0,
+      "visualization_accuracy": 0.0,
+      "visualization_evaluable": true,
+      "execution_success": false,
+      "task_success": false,
+      "numeric_correctness": "not_evaluable",
+      "numeric_detail": {
+        "status": "not_evaluable",
+        "reason": "graph invocation failed; nothing to verify",
+        "comparisons": []
+      },
+      "expected_operations": [
+        "trend_data",
+        "rank_dataset"
+      ],
+      "actual_operations": [],
+      "operation_presence": {
+        "trend_data": "missing",
+        "rank_dataset": "missing"
+      },
+      "operation_errors": [],
+      "expected_visualization": true,
+      "expected_chart_type": "line",
+      "visualization_checks": {
+        "requested": false,
+        "generated": false,
+        "succeeded": false
+      },
+      "visualization_notes": [
+        "chart type could not be determined from graph state; not guessed (not_evaluable)"
+      ],
+      "expected_parameters": {
+        "trend_data": {
+          "date_column": "order_date",
+          "metric": "revenue",
+          "aggregation": "sum",
+          "frequency": "month"
+        },
+        "rank_dataset": {
+          "column": "profit",
+          "ascending": false,
+          "limit": 5
+        }
+      },
+      "actual_parameters": {},
+      "parameter_correct": [],
+      "parameter_incorrect": [],
+      "parameter_missing": [
+        {
+          "operation": "trend_data",
+          "field": "date_column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "metric",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "aggregation",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "trend_data",
+          "field": "frequency",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "column",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "ascending",
+          "reason": "operation missing from plan"
+        },
+        {
+          "operation": "rank_dataset",
+          "field": "limit",
+          "reason": "operation missing from plan"
+        }
+      ],
+      "unexpected_operations": [],
+      "final_response_present": false,
+      "final_response": null,
+      "tool_history": [],
+      "state_error": null,
+      "errors": [
+        {
+          "type": "graph_error",
+          "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199153, Requested 1690. Please try again in 6m4.176s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      ]
+    }
+  ]
+}

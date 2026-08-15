@@ -1,0 +1,415 @@
+{
+  "evaluation": "nexlytics_ragas_v1",
+  "source": {
+    "live_evaluation": "live_results.json",
+    "cases_available": 30,
+    "cases_evaluated": 30
+  },
+  "summary": {
+    "total_cases": 30,
+    "answer_relevancy": {
+      "evaluated_cases": 18,
+      "mean": 0.75980835357206
+    },
+    "factual_correctness": {
+      "evaluated_cases": 0,
+      "mean": null
+    },
+    "faithfulness": {
+      "evaluated_cases": 6,
+      "mean": 0.9722222222222222
+    },
+    "average_score": {
+      "evaluated_cases": 18,
+      "mean": 0.777603186476601
+    },
+    "cases_with_errors": 18,
+    "cases_with_skipped_metrics": 30
+  },
+  "results": [
+    {
+      "case_id": "describe_001",
+      "answer_relevancy": 0.7655376000332464,
+      "factual_correctness": null,
+      "faithfulness": 1.0,
+      "average_score": 0.8827688000166232,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "describe_002",
+      "answer_relevancy": 0.9999999999999999,
+      "factual_correctness": null,
+      "faithfulness": 1.0,
+      "average_score": 1.0,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "describe_003",
+      "answer_relevancy": 0.9169988764471061,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.9169988764471061,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "faithfulness: InstructorRetryException: Error code: 400 - {'error': {'message': \"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': ''}}"
+      ]
+    },
+    {
+      "case_id": "describe_004",
+      "answer_relevancy": 0.8723588227504364,
+      "factual_correctness": null,
+      "faithfulness": 1.0,
+      "average_score": 0.9361794113752182,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "describe_005",
+      "answer_relevancy": 0.7116273051097273,
+      "factual_correctness": null,
+      "faithfulness": 1.0,
+      "average_score": 0.8558136525548636,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "aggregate_001",
+      "answer_relevancy": 0.870907847058814,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.870907847058814,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5977, Requested 2028. Please try again in 37.5ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "aggregate_002",
+      "answer_relevancy": 0.8603101285287712,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.8603101285287712,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "faithfulness: IncompleteOutputException: The output is incomplete due to a max_tokens length limit."
+      ]
+    },
+    {
+      "case_id": "aggregate_003",
+      "answer_relevancy": 0.0,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.0,
+      "skipped_metrics": [
+        "factual_correctness",
+        "faithfulness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "aggregate_004",
+      "answer_relevancy": 0.9529484467717481,
+      "factual_correctness": null,
+      "faithfulness": 0.8333333333333334,
+      "average_score": 0.8931408900525407,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "aggregate_005",
+      "answer_relevancy": 0.8902471741046963,
+      "factual_correctness": null,
+      "faithfulness": 1.0,
+      "average_score": 0.9451235870523482,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "filter_001",
+      "answer_relevancy": 0.6721442000733511,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.6721442000733511,
+      "skipped_metrics": [
+        "factual_correctness",
+        "faithfulness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "filter_002",
+      "answer_relevancy": 0.7747950031100808,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.7747950031100808,
+      "skipped_metrics": [
+        "factual_correctness",
+        "faithfulness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "filter_003",
+      "answer_relevancy": 0.6544089863086001,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.6544089863086001,
+      "skipped_metrics": [
+        "factual_correctness",
+        "faithfulness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "filter_004",
+      "answer_relevancy": 0.7045830442490512,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.7045830442490512,
+      "skipped_metrics": [
+        "factual_correctness",
+        "faithfulness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "filter_005",
+      "answer_relevancy": 0.6661159331162013,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.6661159331162013,
+      "skipped_metrics": [
+        "factual_correctness",
+        "faithfulness"
+      ],
+      "errors": []
+    },
+    {
+      "case_id": "rank_001",
+      "answer_relevancy": 0.6837028838916348,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.6837028838916348,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "faithfulness: InstructorRetryException: Error code: 400 - {'error': {'message': \"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': ''}}"
+      ]
+    },
+    {
+      "case_id": "rank_002",
+      "answer_relevancy": 0.7094110812261016,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.7094110812261016,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "faithfulness: InstructorRetryException: Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': 'max completion tokens reached before generating a valid document'}}"
+      ]
+    },
+    {
+      "case_id": "rank_003",
+      "answer_relevancy": 0.9704530315175132,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": 0.9704530315175132,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198831, Requested 2694. Please try again in 10m58.8s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "rank_004",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198831, Requested 1770. Please try again in 4m19.632s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198830, Requested 1484. Please try again in 2m15.648s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "rank_005",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198830, Requested 1843. Please try again in 4m50.736s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198830, Requested 1559. Please try again in 2m48.048s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "trend_001",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198830, Requested 1624. Please try again in 3m16.128s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198830, Requested 1500. Please try again in 2m22.56s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "trend_002",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198829, Requested 1763. Please try again in 4m15.744s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198829, Requested 1475. Please try again in 2m11.328s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "trend_003",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198829, Requested 2256. Please try again in 7m48.72s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198829, Requested 1971. Please try again in 5m45.6s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "trend_004",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198828, Requested 1748. Please try again in 4m8.832s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198828, Requested 1624. Please try again in 3m15.263999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "trend_005",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness",
+        "faithfulness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198828, Requested 1498. Please try again in 2m20.832s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "multi_001",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198828, Requested 1622. Please try again in 3m14.399999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198827, Requested 1508. Please try again in 2m24.72s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "multi_002",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198827, Requested 1593. Please try again in 3m1.44s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198827, Requested 1433. Please try again in 1m52.32s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "multi_003",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198827, Requested 1889. Please try again in 5m9.312s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198826, Requested 1731. Please try again in 4m0.624s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "multi_004",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198826, Requested 1829. Please try again in 4m42.96s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198826, Requested 1551. Please try again in 2m42.864s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    },
+    {
+      "case_id": "multi_005",
+      "answer_relevancy": null,
+      "factual_correctness": null,
+      "faithfulness": null,
+      "average_score": null,
+      "skipped_metrics": [
+        "factual_correctness"
+      ],
+      "errors": [
+        "answer_relevancy: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198826, Requested 2129. Please try again in 6m52.56s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "faithfulness: InstructorRetryException: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01khed8z1we3atpg1d3dhsh0ws` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198825, Requested 1851. Please try again in 4m52.032s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  ]
+}

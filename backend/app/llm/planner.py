@@ -318,16 +318,17 @@ def _validate_plan(
         data
     )
 
-
 class Planner:
 
     def _chat(
         self,
         messages: list[dict[str, str]],
+        runtime_trace=None,
     ) -> str:
 
         response = llm_provider.chat(
             messages=messages,
+            runtime_trace=runtime_trace,
         )
 
         return (
@@ -340,6 +341,7 @@ class Planner:
     def plan(
         self,
         user_query: str,
+        runtime_trace=None,
     ) -> AnalysisPlan:
 
         messages = [
@@ -354,7 +356,8 @@ class Planner:
         ]
 
         content = self._chat(
-            messages
+            messages,
+            runtime_trace=runtime_trace,
         )
 
         try:
@@ -385,7 +388,8 @@ class Planner:
 
             try:
                 retry_content = self._chat(
-                    retry_messages
+                    retry_messages,
+                    runtime_trace=runtime_trace,
                 )
 
                 return _validate_plan(
@@ -403,6 +407,5 @@ class Planner:
                     "analysis plan after retry: "
                     f"{retry_error}"
                 ) from first_error
-
 
 planner = Planner()

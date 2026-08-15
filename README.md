@@ -1,4 +1,4 @@
-Nexlytics
+# Nexlytics
 
 <p align="center">
   <b>AI-Native Data Analytics Agent</b><br>
@@ -13,21 +13,29 @@ Nexlytics
   <img src="https://img.shields.io/badge/Tests-156%20passed-2EA44F?style=flat-square" alt="Tests">
 </p>
 
-What is Nexlytics?
+---
+
+## Overview
 
 Nexlytics is an AI-powered data analytics agent that converts natural-language questions into executable analytical workflows.
 
 Instead of manually writing pandas code, SQL queries, or plotting scripts, a user can ask:
 
+```
 "What is the average profit?"
+```
 
 or
 
+```
 "Show me the top 5 regions by revenue."
+```
 
 Nexlytics determines the required operations, executes them against the dataset, optionally generates a visualization, and returns a grounded answer based on the actual analytical results.
 
-High-level flow
+---
+
+## High-Level Flow
 
 ┌─────────────────┐
 │   User Query    │
@@ -64,151 +72,92 @@ High-level flow
        │ Final Answer│
        └─────────────┘
 
-Why Nexlytics?
+---
 
-Traditional data analysis often requires users to know SQL, Python, pandas, or a BI tool.
+## Why Nexlytics?
 
-Nexlytics provides a natural-language interface while keeping the analytical execution structured and observable.
+Traditional data analysis often requires users to know SQL, Python, pandas, or a BI tool. Nexlytics provides a natural-language interface while keeping the analytical execution structured and observable.
 
-The system separates:
+The system separates concerns across five key stages:
 
-Planning — deciding what analytical operations are required
-
-Execution — running deterministic analytics tools
-
-Analysis — interpreting the resulting data
-
-Presentation — generating the final answer and visualization
-
-Evaluation — measuring system behavior and answer quality
+- **Planning** — deciding what analytical operations are required
+- **Execution** — running deterministic analytics tools
+- **Analysis** — interpreting the resulting data
+- **Presentation** — generating the final answer and visualization
+- **Evaluation** — measuring system behavior and answer quality
 
 This makes the system easier to test, debug, and evolve than a single LLM prompt that directly generates arbitrary code.
 
-Features
+---
 
-Natural-language analytics
+## Key Features
 
+### Natural-Language Analytics
 Ask questions about datasets without manually writing analytical code.
 
-Structured planning
-
+### Structured Planning
 The planner converts a natural-language request into an explicit analytical plan containing operations, columns, grouping, aggregation, filtering, ranking, and visualization requirements.
 
-Analytics operations
-
+### Analytics Operations
 V1 supports workflows around:
 
-Descriptive statistics
-
-Aggregation
-
-Grouping
-
-Filtering
-
-Ranking
-
-Trend analysis
-
-Multi-operation analysis
-
-Visualization
+- Descriptive statistics
+- Aggregation
+- Grouping
+- Filtering
+- Ranking
+- Trend analysis
+- Multi-operation analysis
+- Visualization
 
 The agent can determine when a chart is useful and return visualization metadata alongside the analytical result.
 
-Grounded answers
-
+### Grounded Answers
 Final responses are generated from executed analytics results rather than relying only on the LLM's prior knowledge.
 
-Runtime observability
+### Runtime Observability
+Each execution exposes detailed metrics:
 
-Each execution can expose:
+- LLM calls
+- Tool calls
+- Iterations
+- Retries
+- Errors
+- Latency
+- Input/Output tokens
+- Total tokens
 
-LLM calls
-
-Tool calls
-
-Iterations
-
-Retries
-
-Errors
-
-Latency
-
-Input tokens
-
-Output tokens
-
-Total tokens
-
-Evaluation framework
-
+### Evaluation Framework
 Nexlytics includes:
 
-Deterministic evaluation
+- Deterministic evaluation
+- Live evaluation
+- Runtime metrics
+- RAGAS evaluation
+- JSON evaluation reports
+- Automated tests
 
-Live evaluation
+---
 
-Runtime metrics
+## Tech Stack
 
-RAGAS evaluation
+| Layer | Technology |
+|-------|------------|
+| Language | Python 3.12+ |
+| Agent orchestration | LangGraph |
+| LLM provider | Groq |
+| API | FastAPI |
+| Validation | Pydantic |
+| Data processing | Pandas, NumPy |
+| Spreadsheet support | OpenPyXL |
+| Evaluation | Pytest, RAGAS |
+| Embeddings | Sentence Transformers |
+| Dependency management | uv |
+| Version control | Git / GitHub |
 
-JSON evaluation reports
+---
 
-Automated tests
-
-Tech Stack
-
-Layer
-
-Technology
-
-Language
-
-Python 3.12+
-
-Agent orchestration
-
-LangGraph
-
-LLM provider
-
-Groq
-
-API
-
-FastAPI
-
-Validation
-
-Pydantic
-
-Data processing
-
-Pandas, NumPy
-
-Spreadsheet support
-
-OpenPyXL
-
-Evaluation
-
-Pytest, RAGAS
-
-Embeddings
-
-Sentence Transformers
-
-Dependency management
-
-uv
-
-Version control
-
-Git / GitHub
-
-Architecture
+## Architecture
 
 Nexlytics follows a planner → executor → analyst architecture.
 
@@ -254,12 +203,13 @@ Nexlytics follows a planner → executor → analyst architecture.
                           │ Grounded Answer│
                           └────────────────┘
 
-Observability
+---
 
-Nexlytics includes runtime tracing to make agent behavior measurable.
+## Observability
 
-A trace can contain:
+Nexlytics includes runtime tracing to make agent behavior measurable. A trace can contain:
 
+```json
 {
   "latency_ms": 2057.75,
   "llm_calls": 2,
@@ -271,98 +221,91 @@ A trace can contain:
   "total_tokens": 1801,
   "errors": 0
 }
+```
 
-This makes it possible to analyze:
+This enables analysis of:
 
-Agent latency
+- Agent latency
+- LLM usage
+- Tool usage
+- Retry behavior
+- Runtime failures
+- Token consumption
 
-LLM usage
+---
 
-Tool usage
+## Evaluation
 
-Retry behavior
+Evaluation is treated as a first-class part of V1 rather than something added after development.
 
-Runtime failures
+### Automated Tests
 
-Token consumption
-
-Evaluation
-
-Evaluation was treated as a first-class part of V1 rather than something added after development.
-
-Automated tests
-
-The final V1 test suite:
-
-156 passed
+The final V1 test suite: **156 passed**
 
 Run:
-
+```bash
 uv run pytest -q
+```
 
-Live evaluation
+### Live Evaluation
 
 Nexlytics includes a 30-case live evaluation dataset covering:
 
-describe
-aggregate
-filter
-rank
-trend
-multi-operation
+- describe
+- aggregate
+- filter
+- rank
+- trend
+- multi-operation
 
 Run:
-
+```bash
 uv run python -m backend.evaluation.live_runner --limit 30
+```
 
-The final V1 run produced:
-
-Executed: 30
-Succeeded: 17
-Failed: 13
+**V1 Results:**
+- Executed: 30
+- Succeeded: 17
+- Failed: 13
 
 The 13 failures occurred after the Groq organization reached its external daily token limit of 200,000 tokens.
 
 The evaluation infrastructure itself continued executing correctly and recorded the provider errors in the evaluation report.
 
-Report:
+**Report Location:** `backend/evaluation/reports/live_results.json`
 
-backend/evaluation/reports/live_results.json
-
-RAGAS
+### RAGAS Evaluation
 
 RAGAS 0.4.3 is integrated for:
 
-Answer Relevancy
+- Answer Relevancy
+- Faithfulness
+- Factual Correctness (when reference answers are available)
 
-Faithfulness
+**RAGAS Unit Tests:** 9 passed
 
-Factual Correctness when reference answers are available
-
-RAGAS unit tests:
-
-9 passed
-
-Run:
-
+Run unit tests:
+```bash
 uv run pytest backend/tests/test_evaluation_ragas.py -q
+```
 
-RAGAS evaluation:
-
+Run evaluation:
+```bash
 uv run python -m backend.evaluation.ragas_runner --limit 3
+```
 
-Report:
-
-backend/evaluation/reports/ragas_results.json
+**Report Location:** `backend/evaluation/reports/ragas_results.json`
 
 V1 intentionally stops short of claiming complete 30-case RAGAS coverage because evaluator requests can encounter provider token limits and structured-output validation failures.
 
-Project Structure
+---
 
+## Project Structure
+
+```
 nextlytics/
 │
 ├── backend/
-│   │
 │   ├── app/
 │   │   └── llm/
 │   │       ├── graph/
@@ -387,109 +330,84 @@ nextlytics/
 ├── pyproject.toml
 ├── uv.lock
 └── README.md
+```
 
-Getting Started
+---
 
-Prerequisites
+## Getting Started
 
-Install:
+### Prerequisites
 
-Python 3.12+
+You'll need:
 
-uv
+- Python 3.12 or higher
+- uv (package manager)
+- A Groq API key
 
-A Groq API key
+### Installation
 
-Clone
-
+1. Clone the repository:
+```bash
 git clone https://github.com/devansh519/Nextlytics.git
 cd Nextlytics
+```
 
-Install dependencies
-
+2. Install dependencies:
+```bash
 uv sync
+```
 
-Environment
-
-Create a .env file:
-
+3. Create a `.env` file in the root directory:
+```
 GROQ_API_KEY=your_groq_api_key
+```
 
-Never commit .env or API credentials.
+**Note:** Never commit `.env` or API credentials to version control.
 
-Development
+### Development
 
-Run tests
-
+**Run tests:**
+```bash
 uv run pytest -q
+```
 
-Run the live evaluator
-
+**Run the live evaluator (limited):**
+```bash
 uv run python -m backend.evaluation.live_runner --limit 3
+```
 
-For the complete evaluation dataset:
-
+**Run the complete live evaluation dataset:**
+```bash
 uv run python -m backend.evaluation.live_runner --limit 30
+```
 
-Run RAGAS
-
+**Run RAGAS evaluation:**
+```bash
 uv run python -m backend.evaluation.ragas_runner --limit 3
+```
 
-V1 Release Status
+---
 
-Component
+## V1 Release Status
 
-Status
+| Component | Status |
+|-----------|--------|
+| Core analytics agent | Complete |
+| LangGraph orchestration | Complete |
+| Structured planning | Complete |
+| Analytics tools | Complete |
+| Visualization flow | Complete |
+| Runtime observability | Complete |
+| Deterministic evaluation | Complete |
+| Live evaluation framework | Complete |
+| RAGAS integration | Complete |
+| RAGAS unit tests | Complete (9/9) |
+| Full automated test suite | Complete (156/156) |
+| V1 release | Complete |
 
-Core analytics agent
+---
 
-✅
-
-LangGraph orchestration
-
-✅
-
-Structured planning
-
-✅
-
-Analytics tools
-
-✅
-
-Visualization flow
-
-✅
-
-Runtime observability
-
-✅
-
-Deterministic evaluation
-
-✅
-
-Live evaluation framework
-
-✅
-
-RAGAS integration
-
-✅
-
-RAGAS unit tests
-
-✅ 9/9
-
-Full automated test suite
-
-✅ 156/156
-
-V1 release
-
-✅
-
-V1 Limitations
+## V1 Limitations
 
 The main limitation in V1 is evaluation scalability.
 
@@ -497,54 +415,39 @@ The live evaluation depends on external LLM provider quotas. The final 30-case r
 
 RAGAS evaluation can similarly encounter:
 
-Provider token limits
-
-Structured-output validation failures
-
-Larger evaluator prompts
-
-Missing reference answers for Factual Correctness
+- Provider token limits
+- Structured-output validation failures
+- Larger evaluator prompts
+- Missing reference answers for Factual Correctness
 
 These are deliberately deferred to V2 rather than delaying the V1 release.
 
-V2 Roadmap
+---
 
-Evaluation Reliability
+## V2 Roadmap
 
-Token-aware request budgeting
+### Evaluation Reliability
 
-Context reduction
+- Token-aware request budgeting
+- Context reduction
+- Rate-limit-aware batching
+- Exponential backoff
+- Structured-output retries
+- Evaluation checkpointing
 
-Rate-limit-aware batching
+### Evaluation Quality
 
-Exponential backoff
+- Add reference answers to more test cases
+- Expand Factual Correctness coverage
+- Analyze low-scoring cases
+- Add evaluation thresholds
+- Add regression testing against previous releases
 
-Structured-output retries
+### Productionization
 
-Evaluation checkpointing
-
-Evaluation Quality
-
-Add reference answers to more test cases
-
-Expand Factual Correctness coverage
-
-Analyze low-scoring cases
-
-Add evaluation thresholds
-
-Add regression testing against previous releases
-
-Productionization
-
-Production API deployment
-
-Authentication
-
-Persistent dataset storage
-
-Containerized deployment
-
-CI/CD
-
-Monitoring and alerting
+- Production API deployment
+- Authentication
+- Persistent dataset storage
+- Containerized deployment
+- CI/CD
+- Monitoring and alerting

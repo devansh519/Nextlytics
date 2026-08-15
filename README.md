@@ -15,6 +15,20 @@
 
 ---
 
+# Live Demo
+
+https://nextlytics.onrender.com
+
+## API
+
+https://nextlytics-backend.onrender.com
+
+## Swagger Documentation
+
+https://nextlytics-backend.onrender.com/docs
+
+---
+
 ## Overview
 
 Nexlytics is an AI-powered data analytics agent that converts natural-language questions into executable analytical workflows.
